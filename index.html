@@ -51,23 +51,20 @@
 
         <!-- Interactive Elements -->
         <div class="interactive-area">
-            <div class="name-input-container">
-                <input type="text" id="nameInput" placeholder="Enter your name..." class="name-input">
-                <button class="love-button" id="sendLoveBtn">
-                    <span class="button-text">Send Love</span>
-                    <div class="button-hearts">
-                        <span>💖</span>
-                        <span>💕</span>
-                        <span>💗</span>
-                    </div>
-                </button>
-            </div>
+            <button class="love-button" id="sendLoveBtn">
+                <span class="button-text">Send Love</span>
+                <div class="button-hearts">
+                    <span>💖</span>
+                    <span>💕</span>
+                    <span>💗</span>
+                </div>
+            </button>
             
             <!-- Personalized Message Display -->
             <div class="personalized-message" id="personalizedMessage">
                 <div class="message-content">
                     <h2 class="greeting-text">Good Morning</h2>
-                    <h3 class="name-display" id="nameDisplay"></h3>
+                    <h3 class="name-display">Inshrah</h3>
                     <p class="love-message">Sending you lots of love and positive energy! 💕</p>
                 </div>
             </div>
@@ -79,29 +76,18 @@
         document.addEventListener('DOMContentLoaded', function() {
             const button = document.getElementById('sendLoveBtn');
             const hearts = document.querySelectorAll('.floating-heart');
-            const nameInput = document.getElementById('nameInput');
             const personalizedMessage = document.getElementById('personalizedMessage');
-            const nameDisplay = document.getElementById('nameDisplay');
             
             // Initially hide the personalized message
             personalizedMessage.style.display = 'none';
             
             button.addEventListener('click', function() {
-                const name = nameInput.value.trim();
+                // Show personalized message with Inshrah
+                personalizedMessage.style.display = 'block';
+                personalizedMessage.style.animation = 'slideInUp 0.8s ease-out forwards';
                 
-                if (name) {
-                    // Show personalized message
-                    nameDisplay.textContent = name;
-                    personalizedMessage.style.display = 'block';
-                    personalizedMessage.style.animation = 'slideInUp 0.8s ease-out forwards';
-                    
-                    // Hide the input container
-                    document.querySelector('.name-input-container').style.display = 'none';
-                } else {
-                    // Show alert if no name entered
-                    alert('Please enter your name first! 💕');
-                    return;
-                }
+                // Hide the button after showing message
+                button.style.display = 'none';
                 
                 // Create burst effect
                 hearts.forEach((heart, index) => {
@@ -118,13 +104,6 @@
                         heart.style.animation = '';
                     });
                 }, 2000);
-            });
-            
-            // Allow Enter key to trigger the button
-            nameInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    button.click();
-                }
             });
         });
     </script>
