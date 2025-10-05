@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Morning Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Background Elements -->
+        <div class="background-elements">
+            <div class="floating-heart heart-1">💖</div>
+            <div class="floating-heart heart-2">💕</div>
+            <div class="floating-heart heart-3">💗</div>
+            <div class="floating-heart heart-4">💝</div>
+            <div class="floating-heart heart-5">💘</div>
+            <div class="floating-heart heart-6">💓</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="greeting-card">
+                <div class="card-inner">
+                    <div class="sun-container">
+                        <div class="sun">
+                            <div class="sun-rays"></div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="main-title">
+                        <span class="word good">Good</span>
+                        <span class="word morning">Morning</span>
+                        <span class="word love">Love</span>
+                    </h1>
+                    
+                    <div class="subtitle">
+                        <p class="message">Wishing you a beautiful day ahead</p>
+                        <div class="sparkle">✨</div>
+                    </div>
+                    
+                    <div class="decorative-elements">
+                        <div class="cloud cloud-1">☁️</div>
+                        <div class="cloud cloud-2">☁️</div>
+                        <div class="cloud cloud-3">☁️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Elements -->
+        <div class="interactive-area">
+            <div class="name-input-container">
+                <input type="text" id="nameInput" placeholder="Enter your name..." class="name-input">
+                <button class="love-button" id="sendLoveBtn">
+                    <span class="button-text">Send Love</span>
+                    <div class="button-hearts">
+                        <span>💖</span>
+                        <span>💕</span>
+                        <span>💗</span>
+                    </div>
+                </button>
+            </div>
+            
+            <!-- Personalized Message Display -->
+            <div class="personalized-message" id="personalizedMessage">
+                <div class="message-content">
+                    <h2 class="greeting-text">Good Morning</h2>
+                    <h3 class="name-display" id="nameDisplay"></h3>
+                    <p class="love-message">Sending you lots of love and positive energy! 💕</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.getElementById('sendLoveBtn');
+            const hearts = document.querySelectorAll('.floating-heart');
+            const nameInput = document.getElementById('nameInput');
+            const personalizedMessage = document.getElementById('personalizedMessage');
+            const nameDisplay = document.getElementById('nameDisplay');
+            
+            // Initially hide the personalized message
+            personalizedMessage.style.display = 'none';
+            
+            button.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                
+                if (name) {
+                    // Show personalized message
+                    nameDisplay.textContent = name;
+                    personalizedMessage.style.display = 'block';
+                    personalizedMessage.style.animation = 'slideInUp 0.8s ease-out forwards';
+                    
+                    // Hide the input container
+                    document.querySelector('.name-input-container').style.display = 'none';
+                } else {
+                    // Show alert if no name entered
+                    alert('Please enter your name first! 💕');
+                    return;
+                }
+                
+                // Create burst effect
+                hearts.forEach((heart, index) => {
+                    setTimeout(() => {
+                        heart.style.animation = 'none';
+                        heart.offsetHeight; // Trigger reflow
+                        heart.style.animation = 'heartBurst 1s ease-out forwards';
+                    }, index * 100);
+                });
+                
+                // Reset animation after completion
+                setTimeout(() => {
+                    hearts.forEach(heart => {
+                        heart.style.animation = '';
+                    });
+                }, 2000);
+            });
+            
+            // Allow Enter key to trigger the button
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    button.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
